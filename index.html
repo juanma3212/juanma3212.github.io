@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Página con carta elegante</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    body {
+      background-image: url('background.gif'); /* tu GIF de fondo */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    /* Mini carta inicial */
+    .mini-carta {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 2rem 3rem;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0,150,255,0.4), 0 0 50px rgba(255,215,0,0.3);
+      animation: pulse 2s infinite, glowText 3s ease-in-out infinite alternate;
+      z-index: 10;
+    }
+
+    .mini-carta h2 {
+      margin: 0;
+      font-size: 1.6rem;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(0,150,255,0.8),
+                   0 0 15px rgba(255,215,0,0.7);
+    }
+
+    /* Carta completa */
+    .overlay {
+      display: none; /* oculto al inicio */
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent; /* se ve el GIF */
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      box-sizing: border-box;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card {
+      max-width: 950px;
+      width: 100%;
+      display: flex;
+      gap: 2rem;
+      background: rgba(255,255,255,0.25); /* translúcido estilo vidrio */
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 2rem;
+      color: #fff;
+      box-shadow: 
+        0 0 15px rgba(0,150,255,0.5),
+        0 0 30px rgba(0,150,255,0.4),
+        0 0 45px rgba(255,215,0,0.3),
+        0 0 70px rgba(255,215,0,0.2);
+      animation: abrirCarta 1.2s ease forwards, glow 3s ease-in-out infinite alternate;
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    .collage {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 1rem;
+      width: 300px;
+      flex-shrink: 0;
+      padding: 0.8rem;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.15);
+      box-shadow: 
+        0 0 15px rgba(0,150,255,0.5),
+        0 0 30px rgba(255,215,0,0.4);
+    }
+
+    .collage img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 
+        0 0 12px rgba(0,150,255,0.6),
+        0 0 22px rgba(255,215,0,0.5);
+    }
+
+    .texto {
+      flex: 1;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: inset 0 0 20px rgba(255,255,255,0.1);
+      line-height: 1.7;
+      font-size: 1.05rem;
+      font-family: 'Georgia', serif;
+      color: #fff;
+      text-shadow: 0 0 6px rgba(0,150,255,0.6),
+                   0 0 12px rgba(255,215,0,0.5);
+      animation: glowText 3s ease-in-out infinite alternate;
+    }
+
+    .texto h1 {
+      margin: 0 0 1rem 0;
+      font-size: 1.8rem;
+      text-align: left;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0,150,255,0.8),
+                   0 0 18px rgba(255,215,0,0.7);
+    }
+
+    .texto p {
+      margin: 0 0 1rem 0;
+      text-align: justify;
+      font-size: 1rem;
+    }
+
+    /* Animaciones */
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(0,150,255,0.4), 0 0 40px rgba(255,215,0,0.3); }
+      50% { box-shadow: 0 0 40px rgba(0,150,255,0.6), 0 0 80px rgba(255,215,0,0.5); }
+    }
+
+    @keyframes abrirCarta {
+      0% { transform: scale(0.7) rotateX(90deg); opacity: 0; }
+      100% { transform: scale(1) rotateX(0deg); opacity: 1; }
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 15px rgba(0,150,255,0.5), 0 0 30px rgba(255,215,0,0.4); }
+      100% { box-shadow: 0 0 25px rgba(0,150,255,0.8), 0 0 50px rgba(255,215,0,0.6); }
+    }
+
+    @keyframes glowText {
+      0% { text-shadow: 0 0 6px rgba(0,150,255,0.6), 0 0 12px rgba(255,215,0,0.5); }
+      100% { text-shadow: 0 0 12px rgba(0,150,255,0.9), 0 0 20px rgba(255,215,0,0.7); }
+    }
+
+    @media (max-width:700px){
+      .card { flex-direction: column; align-items: center; }
+      .collage { width: 100%; grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mini carta inicial -->
+  <div class="mini-carta" onclick="abrirCarta()">
+    <h2>💌 Abrir Carta</h2>
+  </div>
+
+  <!-- Carta completa -->
+  <div class="overlay" id="overlay">
+    <main class="card">
+      <div class="collage">
+        <img src="foto1.jpg" alt="Foto 1">
+        <img src="foto2.jpg" alt="Foto 2">
+        <img src="foto3.jpg" alt="Foto 3">
+        <img src="foto4.jpg" alt="Foto 4">
+      </div>
+
+      <div class="texto">
+        <h1>Querida Karol,</h1>
+        <p>
+          Te vengo a desear en esta carta hecha en HTML jaja un feliz cumpleaños 🎉. 
+          Que los cumplas muy bien y que este día sea muy especial para ti.
+        </p>
+        <p>
+          Siempre vas a ser una mejor amiga, casi como una hermana jaja. 
+          Que Dios te cuide y te bendiga siempre, y que alcances todas tus metas y sueños.
+        </p>
+        <p>
+          Con cariño,<br>
+          <strong>Juan Manuel</strong>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confetti JS -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    function abrirCarta(){
+      document.querySelector('.mini-carta').style.display = 'none';
+      document.getElementById('overlay').style.display = 'flex';
+      lanzarConfetti();
+    }
+
+    function lanzarConfetti() {
+      var duration = 3 * 1000;
+      var end = Date.now() + duration;
+
+      (function frame() {
+        confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 } });
+        confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 } });
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    }
+  </script>
+</body>
+</html>
